@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Irritating Valentine Card</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            user-select: none;
+        }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+            margin: 0;
+            padding: 10px;
+        }
+        .card {
+            max-width: 650px;
+            width: 100%;
+            background: rgba(255, 240, 245, 0.9);
+            backdrop-filter: blur(3px);
+            border-radius: 40px 20px 40px 20px;
+            padding: 2rem 1.5rem 2rem 1.5rem;
+            box-shadow: 0 0 0 6px #ff4d6d, 0 20px 30px rgba(0,0,0,0.3);
+            border: 3px dashed #ffb3c6;
+            text-align: center;
+            position: relative;
+            animation: cardJiggle 0.3s infinite alternate;
+            transition: transform 0.2s;
+        }
+        /* main irritating shake */
+        @keyframes cardJiggle {
+            0% { transform: rotate(0.2deg) translateX(2px) translateY(0); }
+            25% { transform: rotate(-0.4deg) translateX(-3px) translateY(1px); }
+            50% { transform: rotate(0.6deg) translateX(2px) translateY(-2px); }
+            75% { transform: rotate(-0.5deg) translateX(-1px) translateY(3px); }
+            100% { transform: rotate(0.3deg) translateX(3px) translateY(-1px); }
+        }
+
+        h1 {
+            font-size: 2.3rem;
+            color: #d00050;
+            text-shadow: 3px 3px 0 #ffb347, 5px 5px 0 #ff4d6d;
+            margin: 5px 0 10px 0;
+            letter-spacing: 2px;
+            animation: textGlitch 1.2s infinite steps(1);
+        }
+        @keyframes textGlitch {
+            0% { transform: skew(2deg, 1deg); opacity: 0.9; }
+            20% { transform: skew(-3deg, -1deg) translate(1px, -1px); }
+            40% { transform: skew(2deg, -1deg) translate(-1px, 2px); }
+            60% { transform: skew(-2deg, 2deg) translate(2px, 0); }
+            80% { transform: skew(3deg, -2deg) translate(-2px, -2px); }
+            100% { transform: skew(0deg, 0deg); }
+        }
+
+        /* friend name */
+        .friend-name {
+            background: #fff0b5;
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 60px 10px 60px 10px;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #b23b3b;
+            border: 4px solid #ff97b7;
+            margin: 5px 0 15px 0;
+            transform: rotate(-1deg);
+            animation: nameBounce 0.8s infinite alternate ease-in-out;
+        }
+        @keyframes nameBounce {
+            from { transform: rotate(-1deg) scale(1); }
+            to { transform: rotate(3deg) scale(1.07); }
+        }
+
+        /* THE SUPPRESS GIF (actually super active GIF area) */
+        .gif-container {
+            margin: 15px auto 20px auto;
+            max-width: 280px;
+            border-radius: 60px 10px 60px 10px;
+            background: white;
+            padding: 10px;
+            border: 6px ridge #ff3b6f;
+            box-shadow: 0 0 0 3px #ffe5b4, 0 0 0 6px #ffacc7;
+            animation: gifGlow 0.7s infinite alternate, gifSpin 4s infinite linear;
+        }
+        /* spin + glow irritation */
+        @keyframes gifSpin {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(1deg) scale(1.02); }
+            50% { transform: rotate(-1deg) scale(0.98); }
+            75% { transform: rotate(2deg) scale(1.01); }
+            100% { transform: rotate(-1deg) scale(1); }
+        }
+        @keyframes gifGlow {
+            from { filter: drop-shadow(0 0 5px hotpink) hue-rotate(0deg); }
+            to { filter: drop-shadow(0 0 20px red) hue-rotate(30deg); }
+        }
+
+        .gif-img {
+            width: 100%;
+            display: block;
+            border-radius: 40px 10px 40px 10px;
+            image-rendering: pixelated;
+            border: 2px solid crimson;
+            /* extra flicker via animation */
+            animation: gifFlicker 0.2s infinite alternate;
+        }
+        @keyframes gifFlicker {
+            0% { opacity: 0.9; }
+            50% { opacity: 1; }
+            100% { opacity: 0.8; }
+        }
+
+        /* irritating button area */
+        .button-wrapper {
+            margin: 25px 0 10px 0;
+            min-height: 80px;
+            position: relative;
+        }
+
+        .runaway-btn {
+            background: linear-gradient(45deg, #ff0080, #ff8c00, #ffff00, #00ff80, #0099ff, #ff00cc);
+            background-size: 400% 400%;
+            border: none;
+            color: white;
+            font-weight: bold;
+            font-size: 1.7rem;
+            padding: 16px 32px;
+            border-radius: 40px 8px 40px 8px;
+            cursor: pointer;
+            box-shadow: 0 0 0 4px black, 0 10px 20px #ff1493;
+            text-shadow: 2px 2px 0 #000, 4px 4px 0 #ff69b4;
+            transition: all 0.1s;
+            white-space: nowrap;
+            animation: bgMove 2s infinite alternate, btnShake 0.2s infinite;
+            position: relative;
+            z-index: 10;
+            border: 2px solid cyan;
+            transform: rotate(2deg);
+        }
+        @keyframes bgMove {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+        @keyframes btnShake {
+            from { transform: rotate(2deg) translateX(1px); }
+            to { transform: rotate(-3deg) translateX(-2px); }
+        }
+
+        /* button runaway (will be overwritten by JS but keeps base style) */
+        .runaway-btn:hover {
+            filter: hue-rotate(90deg);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* message area with annoying blink */
+        .valentine-message {
+            font-size: 1.5rem;
+            background: #ffe9f2;
+            padding: 15px;
+            border-radius: 80px 5px 80px 5px;
+            border: 4px dotted #ff1a6b;
+            margin: 20px 0 10px 0;
+            animation: messageBlink 1s infinite, textGlitch 2s infinite;
+            color: #8b0033;
+            font-weight: bold;
+        }
+        @keyframes messageBlink {
+            0% { background: #ffe9f2; border-color: #ff1a6b; }
+            50% { background: #f4c3ff; border-color: #2effb8; }
+            100% { background: #fffbb5; border-color: #ff0066; }
+        }
+
+        /* extra close button that also annoys */
+        .close-holder {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .fake-close {
+            background: #111;
+            color: #eee;
+            font-size: 0.9rem;
+            padding: 8px 16px;
+            border-radius: 40px;
+            border: 2px solid red;
+            animation: spin 3s infinite linear;
+            cursor: help;
+            opacity: 0.7;
+            transition: 0.2s;
+        }
+        .fake-close:hover {
+            background: yellow;
+            color: black;
+            transform: rotate(10deg) scale(2);
+            opacity: 1;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* suppress note: we want everything extra irritating */
+        .footer-note {
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: #a04545;
+            animation: footerFlash 0.5s infinite;
+        }
+        @keyframes footerFlash {
+            0% { color: #a04545; text-shadow: 0 0 2px gold; }
+            50% { color: lime; text-shadow: 0 0 10px magenta; }
+            100% { color: cyan; text-shadow: 0 0 5px red; }
+        }
+
+        /* additional random elements */
+        .heart-bomb {
+            display: inline-block;
+            animation: bomb 0.7s infinite alternate;
+        }
+        @keyframes bomb {
+            from { transform: scale(1) rotate(0deg); }
+            to { transform: scale(1.5) rotate(20deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="card" id="mainCard">
+        <h1>💘 V–DAY PAIN 💘</h1>
+        <div class="friend-name" id="friendName">🐷 DEAR [FRIEND] 🐷</div>
+
+        <!-- SUPPRESS GIF (actually active and super annoying) -->
+        <div class="gif-container">
+            <!-- embedded animated GIF: a wild heart eyes / glitch style, using an actual GIF from GIPHY (heart beating/annoying) but also if that fails alt text -->
+            <img class="gif-img" src="https://tenor.com/view/biu-gun-heart-biubiubiu-smile-gif-17865648" alt="annoying pulsing heart gif" 
+                onerror="this.onerror=null; this.src='https://media1.tenor.com/m/RfSuw4dP2RcAAAAC/cat-valentine.gif';"
+                title="❤️‍🔥 SUPPRESS THIS ❤️‍🔥">
+        </div>
+        <p style="font-size:1.2rem; background:white; border-radius:30px; padding:5px;">✨ <span class="heart-bomb">❤️</span> IRRITATING HEART <span class="heart-bomb">💔</span> ✨</p>
+
+        <!-- MISCHIEVOUS BUTTON (runaway) -->
+        <div class="button-wrapper" id="buttonWrapper">
+            <button class="runaway-btn" id="annoyBtn">💖 CLICK ME 💖</button>
+        </div>
+
+        <!-- Irritating valentine message -->
+        <div class="valentine-message">
+            YOU'RE THE <span style="font-size:2rem;">🍑</span> TO MY <span style="font-size:2rem;">💨</span><br>
+            <span style="font-size:1rem;">(annoying friend edition)</span>
+        </div>
+
+        <!-- additional nonsense buttons to increase irritation -->
+        <div class="close-holder">
+            <span class="fake-close">✖ NO CLOSE ✖</span>
+            <span class="fake-close" style="animation-delay:-1s;">🔘 SUPPRESS 🔘</span>
+            <span class="fake-close" style="animation-delay:-2s;">💢 HATE 💢</span>
+        </div>
+
+        <div class="footer-note">
+            ⚡ this card will self-destruct in <span id="timer">😵</span> seconds... just kidding, it's permanent ⚡
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ========== IRRITATING ANIMATIONS & BUTTON ==========
+            const card = document.getElementById('mainCard');
+            const btn = document.getElementById('annoyBtn');
+            const wrapper = document.getElementById('buttonWrapper');
+            const friendSpan = document.getElementById('friendName');
+            
+            // change friend name to random irritations
+            const nameBase = '👾 FRIEND 👾';
+            const annoyingNames = [
+                '💀 PAL 💀', '🤡 BUDDY 🤡', '👹 MATE 👹', '🐷 PORKER 🐷', 
+                '💥 FRIEND 💥', '🍑 BOOTY 🍑', '🎃 NERD 🎃', '😾 GOOF 😾'
+            ];
+            
+            // update name every 2.5 seconds (annoying)
+            setInterval(() => {
+                const randomIdx = Math.floor(Math.random() * annoyingNames.length);
+                friendSpan.innerText = annoyingNames[randomIdx];
+                // also add shake
+                friendSpan.style.transform = `rotate(${Math.random()*6-3}deg) scale(${1+Math.random()*0.1})`;
+            }, 2500);
+            
+            // card extra random rotation every second
+            setInterval(() => {
+                // add micro jitter to card, but keep existing animation, override temporarily
+                card.style.animation = 'none';
+                card.offsetHeight; // reflow
+                card.style.animation = 'cardJiggle 0.3s infinite alternate';
+                // extra inline rotation for more annoyance
+                card.style.transform = `rotate(${Math.random()*0.8-0.4}deg)`;
+            }, 1300);
+
+            // runaway button logic: move when mouse approaches
+            wrapper.style.position = 'relative';
+            btn.style.position = 'absolute';
+            btn.style.left = '50%';
+            btn.style.transform = 'translateX(-50%)'; // center
+
+            // keep within wrapper boundaries
+            const wrapperRect = wrapper.getBoundingClientRect();
+            let btnLeft = 50; // % relative to wrapper
+
+            function moveBtnAway() {
+                // random new position between 5% and 95% left relative to wrapper width
+                const newLeft = Math.random() * 80 + 10; // 10% .. 90%
+                btn.style.left = newLeft + '%';
+                btn.style.transform = `translateX(-50%) rotate(${Math.random()*10-5}deg) scale(${1+Math.random()*0.2})`;
+                // also change bg
+                btn.style.background = `linear-gradient(${Math.random()*360}deg, crimson, gold, hotpink, cyan)`;
+                btn.style.backgroundSize = '400% 400%';
+                // annoyingly change text
+                const texts = ['💢 NO 💢', '🙅‍♂️ QUIT 🙅', '💔 STOP 💔', '👿 CLICK? 👿', '😵 TRY 😵', '💀 UGH 💀'];
+                btn.innerText = texts[Math.floor(Math.random() * texts.length)];
+            }
+
+            // on mouse enter, move away immediately
+            btn.addEventListener('mouseenter', (e) => {
+                moveBtnAway();
+                // additionally jitter the whole card
+                card.style.animationDuration = '0.15s';
+                setTimeout(() => { card.style.animationDuration = '0.3s'; }, 200);
+            });
+
+            // also move on click (so they can't cheat)
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                moveBtnAway();
+                // create alert like message but not too invasive? just a fake popup feel
+                alert('❤️‍🔥 NICE TRY! ❤️‍🔥');
+                // after alert move again
+                moveBtnAway();
+                // also mess with gif source (annoying)
+                const gif = document.querySelector('.gif-img');
+                if (gif) {
+                    // swap gif to another annoying one (suppress gif animation? we amplify)
+                    gif.src = 'https://media1.tenor.com/m/akSgQfbF3zYAAAAC/annoying-heart.gif'; 
+                    // onerror fallback
+                    gif.onerror = function() { this.src = 'https://media1.tenor.com/m/RfSuw4dP2RcAAAAC/cat-valentine.gif'; };
+                }
+            });
+
+            // also move button when mouse moves over wrapper (to be extra annoying)
+            wrapper.addEventListener('mousemove', (e) => {
+                // only sometimes, else too crazy but we want irritation
+                if (Math.random() < 0.2) { // 20% chance per mousemove
+                    moveBtnAway();
+                }
+            });
+
+            // timer nonsense (fake countdown)
+            const timerSpan = document.getElementById('timer');
+            let count = 69;
+            setInterval(() => {
+                count = (count - 1 + 100) % 100; // weird loop
+                timerSpan.innerText = count + ' 😈';
+                // also flicker timer color
+                timerSpan.style.color = `hsl(${Math.random()*360}, 80%, 60%)`;
+            }, 800);
+
+            // make friend name also move when clicked anywhere on card
+            card.addEventListener('click', (e) => {
+                if (e.target !== btn) { // avoid double on button
+                    friendSpan.innerText = '💢 STOP TOUCHING 💢';
+                    friendSpan.style.transform = `scale(1.5) rotate(${Math.random()*10}deg)`;
+                    setTimeout(() => {
+                        friendSpan.style.transform = '';
+                    }, 500);
+                }
+            });
+
+            // suppress any right-click context menu (increase annoyance)
+            document.addEventListener('contextmenu', (e) => {
+                e.preventDefault();
+                alert('🔞 no right click for you 🔞');
+                return false;
+            });
+
+            // change background gradient occasionally
+            setInterval(() => {
+                document.body.style.background = `linear-gradient(${Math.random()*360}deg, #ff9a9e, #fad0c4, #ffb6c1, #ffcccb)`;
+            }, 2000);
+
+            // extra: after 10 seconds change the gif again to something absurd (another suppress)
+            setTimeout(() => {
+                const gifImg = document.querySelector('.gif-img');
+                if (gifImg) {
+                    gifImg.src = 'https://media1.tenor.com/m/gG_gLUBDr1AAAAAC/valentines-day-love.gif';
+                }
+            }, 5000);
+
+            // initial random text for button
+            moveBtnAway();
+        })();
+    </script>
+    <!-- add one more meta gif fallback if all fail - ensure we have animation -->
+    <div style="display:none;">
+        <!-- hidden preload to make gif annoyingly active -->
+        <img src="https://media1.tenor.com/m/-URdNevl4joAAAAC/valentine-love.gif" alt="">
+    </div>
+</body>
+</html>
